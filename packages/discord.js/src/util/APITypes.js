@@ -6,6 +6,11 @@
  */
 
 /**
+ * @external ActivityLocationKind
+ * @see {@link https://discord-api-types.dev/api/discord-api-types-v10/enum/ActivityLocationKind}
+ */
+
+/**
  * @external ActivityType
  * @see {@link https://discord-api-types.dev/api/discord-api-types-v10/enum/ActivityType}
  */
@@ -33,11 +38,6 @@
 /**
  * @external ApplicationIntegrationType
  * @see {@link https://discord-api-types.dev/api/discord-api-types-v10/enum/ApplicationIntegrationType}
- */
-
-/**
- * @external APIAuthorizingIntegrationOwnersMap
- * @see {@link https://discord-api-types.dev/api/discord-api-types-v10#APIAuthorizingIntegrationOwnersMap}
  */
 
 /**
@@ -351,6 +351,11 @@
  */
 
 /**
+ * @external BaseThemeType
+ * @see {@link https://discord-api-types.dev/api/discord-api-types-v10/enum/BaseThemeType}
+ */
+
+/**
  * @external ButtonStyle
  * @see {@link https://discord-api-types.dev/api/discord-api-types-v10/enum/ButtonStyle}
  */
@@ -381,6 +386,11 @@
  */
 
 /**
+ * @external FileUploadType
+ * @see {@link https://discord-api-types.dev/api/discord-api-types-v10#FileUploadType}
+ */
+
+/**
  * @external ForumLayoutType
  * @see {@link https://discord-api-types.dev/api/discord-api-types-v10/enum/ForumLayoutType}
  */
@@ -408,6 +418,11 @@
 /**
  * @external GatewayPresenceUpdateData
  * @see {@link https://discord-api-types.dev/api/discord-api-types-v10/interface/GatewayPresenceUpdateData}
+ */
+
+/**
+ * @external GatewayRequestChannelInfoField
+ * @see {@link https://discord-api-types.dev/api/discord-api-types-v10/enum/GatewayRequestChannelInfoField}
  */
 
 /**
@@ -526,6 +541,11 @@
  */
 
 /**
+ * @external InviteTargetUsersJobStatus
+ * @see {@link https://discord-api-types.dev/api/discord-api-types-v10/enum/InviteTargetUsersJobStatus}
+ */
+
+/**
  * @external InviteType
  * @see {@link https://discord-api-types.dev/api/discord-api-types-v10/enum/InviteType}
  */
@@ -553,6 +573,26 @@
 /**
  * @external MessageReferenceType
  * @see {@link https://discord-api-types.dev/api/discord-api-types-v10/enum/MessageReferenceType}
+ */
+
+/**
+ * @external MessageSearchAuthorType
+ * @see {@link https://discord-api-types.dev/api/discord-api-types-v10/enum/MessageSearchAuthorType}
+ */
+
+/**
+ * @external MessageSearchEmbedType
+ * @see {@link https://discord-api-types.dev/api/discord-api-types-v10/enum/MessageSearchEmbedType}
+ */
+
+/**
+ * @external MessageSearchHasType
+ * @see {@link https://discord-api-types.dev/api/discord-api-types-v10/enum/MessageSearchHasType}
+ */
+
+/**
+ * @external MessageSearchSortMode
+ * @see {@link https://discord-api-types.dev/api/discord-api-types-v10/enum/MessageSearchSortMode}
  */
 
 /**

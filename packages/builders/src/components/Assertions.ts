@@ -43,6 +43,12 @@ export const minMaxValidator = s
 	.greaterThanOrEqual(0)
 	.lessThanOrEqual(25)
 	.setValidationEnabled(isValidationEnabled);
+export const maxValuesValidator = s
+	.number()
+	.int()
+	.greaterThanOrEqual(1)
+	.lessThanOrEqual(25)
+	.setValidationEnabled(isValidationEnabled);
 
 export const labelValueDescriptionValidator = s
 	.string()
@@ -50,6 +56,9 @@ export const labelValueDescriptionValidator = s
 	.lengthLessThanOrEqual(100)
 	.setValidationEnabled(isValidationEnabled);
 
+/**
+ * @deprecated Replaced with selectMenuStringOptionPredicate.
+ */
 export const jsonOptionValidator = s
 	.object({
 		label: labelValueDescriptionValidator,
@@ -89,6 +98,7 @@ export const channelTypesValidator = s.nativeEnum(ChannelType).array().setValida
 
 export const urlValidator = s
 	.string()
+	.lengthLessThanOrEqual(512)
 	.url({
 		allowedProtocols: ['http:', 'https:', 'discord:'],
 	})

@@ -3,7 +3,6 @@
 import { makeURLSearchParams, type RawFile, type RequestData, type REST } from '@discordjs/rest';
 import {
 	Routes,
-	type APIThreadChannel,
 	type RESTDeleteAPIChannelResult,
 	type RESTGetAPIChannelInvitesResult,
 	type RESTGetAPIChannelMessageReactionUsersQuery,
@@ -35,7 +34,6 @@ import {
 	type RESTPutAPIChannelRecipientJSONBody,
 	type Snowflake,
 	type RESTPostAPISoundboardSendSoundJSONBody,
-	type RESTPostAPISendSoundboardSoundResult,
 } from 'discord-api-types/v10';
 
 export interface StartForumThreadOptions extends RESTPostAPIGuildForumThreadsJSONBody {
@@ -48,6 +46,13 @@ export interface CreateMessageOptions extends RESTPostAPIChannelMessageJSONBody 
 
 export interface EditMessageOptions extends RESTPatchAPIChannelMessageJSONBody {
 	files?: RawFile[];
+}
+
+export interface CreateInviteOptions extends RESTPostAPIChannelInviteJSONBody {
+	/**
+	 * A CSV file with a single column of user ids for all the users able to accept this invite
+	 */
+	targetUsersFile?: RawFile;
 }
 
 export class ChannelsAPI {
@@ -319,12 +324,8 @@ export class ChannelsAPI {
 	 * @param messageId - The id of the message to delete
 	 * @param options - The options for deleting the message
 	 */
-	public async deleteMessage(
-		channelId: Snowflake,
-		messageId: Snowflake,
-		{ reason, signal }: Pick<RequestData, 'reason' | 'signal'> = {},
-	) {
-		await this.rest.delete(Routes.channelMessage(channelId, messageId), { reason, signal });
+	public async deleteMessage(channelId: Snowflake, messageId: Snowflake, { signal }: Pick<RequestData, 'signal'> = {}) {
+		await this.rest.delete(Routes.channelMessage(channelId, messageId), { signal });
 	}
 
 	/**
@@ -421,12 +422,13 @@ export class ChannelsAPI {
 	 */
 	public async createInvite(
 		channelId: Snowflake,
-		body: RESTPostAPIChannelInviteJSONBody,
+		{ targetUsersFile, ...body }: CreateInviteOptions,
 		{ reason, signal }: Pick<RequestData, 'reason' | 'signal'> = {},
 	) {
 		return this.rest.post(Routes.channelInvites(channelId), {
 			reason,
 			body,
+			files: targetUsersFile ? [{ key: 'target_users_file', contentType: 'text/csv', ...targetUsersFile }] : [],
 			signal,
 		}) as Promise<RESTPostAPIChannelInviteResult>;
 	}
@@ -490,7 +492,7 @@ export class ChannelsAPI {
 			body,
 			reason,
 			signal,
-		}) as Promise<APIThreadChannel>;
+		}) as Promise<RESTPostAPIChannelThreadsResult>;
 	}
 
 	/**
@@ -618,10 +620,10 @@ export class ChannelsAPI {
 		body: RESTPostAPISoundboardSendSoundJSONBody,
 		{ signal }: Pick<RequestData, 'signal'> = {},
 	) {
-		return this.rest.post(Routes.sendSoundboardSound(channelId), {
+		await this.rest.post(Routes.sendSoundboardSound(channelId), {
 			body,
 			signal,
-		}) as Promise<RESTPostAPISendSoundboardSoundResult>;
+		});
 	}
 
 	/**

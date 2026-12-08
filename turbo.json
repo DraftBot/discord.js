@@ -11,6 +11,12 @@
 			"outputs": ["dist/**"],
 			"outputLogs": "errors-only"
 		},
+		"@discordjs/ui#build-storybook": {
+			"dependsOn": ["build"],
+			"inputs": [".storybook/**/*", "src/**", "package.json", "tsconfig.json", "vite.config.ts"],
+			"outputs": ["dist/**", "storybook-static/**"],
+			"outputLogs": "errors-only"
+		},
 		"test": {
 			"dependsOn": ["^build"],
 			"inputs": ["__mocks__/**", "__tests__/**", "src/**", "jest.config.js", "package.json", "tsconfig.json"],

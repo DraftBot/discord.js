@@ -22,12 +22,15 @@ import {
 	type RESTGetAPIGuildMembersResult,
 	type RESTGetAPIGuildMembersSearchQuery,
 	type RESTGetAPIGuildMembersSearchResult,
+	type RESTGetAPIGuildMessagesSearchQuery,
+	type RESTGetAPIGuildMessagesSearchResult,
 	type RESTGetAPIGuildOnboardingResult,
 	type RESTGetAPIGuildPreviewResult,
 	type RESTGetAPIGuildPruneCountQuery,
 	type RESTGetAPIGuildPruneCountResult,
 	type RESTGetAPIGuildQuery,
 	type RESTGetAPIGuildResult,
+	type RESTGetAPIGuildRoleMemberCountsResult,
 	type RESTGetAPIGuildRoleResult,
 	type RESTGetAPIGuildRolesResult,
 	type RESTGetAPIGuildScheduledEventQuery,
@@ -1214,6 +1217,25 @@ export class GuildsAPI {
 	}
 
 	/**
+	 * Searches for messages.
+	 *
+	 * @see {@link https://docs.discord.com/developers/resources/message#search-guild-messages}
+	 * @param guildId - The id of the guild to search in
+	 * @param query - The query to search for
+	 * @param options - The options for searching for messages
+	 */
+	public async searchForMessages(
+		guildId: Snowflake,
+		query: RESTGetAPIGuildMessagesSearchQuery,
+		{ signal }: Pick<RequestData, 'signal'> = {},
+	) {
+		return this.rest.get(Routes.guildMessagesSearch(guildId), {
+			query: makeURLSearchParams(query),
+			signal,
+		}) as Promise<RESTGetAPIGuildMessagesSearchResult>;
+	}
+
+	/**
 	 * Edits a guild member
 	 *
 	 * @see {@link https://discord.com/developers/docs/resources/guild#modify-guild-member}
@@ -1248,7 +1270,7 @@ export class GuildsAPI {
 		userId: Snowflake,
 		{ reason, signal }: Pick<RequestData, 'reason' | 'signal'> = {},
 	) {
-		return this.rest.delete(Routes.guildMember(guildId, userId), { reason, signal });
+		await this.rest.delete(Routes.guildMember(guildId, userId), { reason, signal });
 	}
 
 	/**
@@ -1478,5 +1500,18 @@ export class GuildsAPI {
 			body,
 			signal,
 		}) as Promise<RESTPutAPIGuildIncidentActionsResult>;
+	}
+
+	/**
+	 * Fetches role member counts for a guild.
+	 *
+	 * @see {@link https://docs.discord.com/developers/resources/guild#get-guild-role-member-counts}
+	 * @param guildId - The id of the guild to fetch role member counts for
+	 * @param options - The options for fetching role member counts
+	 */
+	public async getRoleMemberCounts(guildId: Snowflake, { signal }: Pick<RequestData, 'signal'> = {}) {
+		return this.rest.get(Routes.guildRoleMemberCounts(guildId), {
+			signal,
+		}) as Promise<RESTGetAPIGuildRoleMemberCountsResult>;
 	}
 }
