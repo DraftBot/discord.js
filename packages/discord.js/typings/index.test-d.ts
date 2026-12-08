@@ -194,6 +194,7 @@ import {
   GuildOnboarding,
   StringSelectMenuComponentData,
   ButtonComponentData,
+  LabelComponentData,
   MediaChannel,
   PartialDMChannel,
   PartialGuildMember,
@@ -3191,4 +3192,10 @@ await textChannel.send({
     },
   ],
   flags: MessageFlags.IsVoiceMessage,
+});
+
+expectAssignable<LabelComponentData>({
+  type: ComponentType.Label,
+  label: 'label',
+  component: { type: ComponentType.TextInput, customId: 'id', style: TextInputStyle.Short },
 });

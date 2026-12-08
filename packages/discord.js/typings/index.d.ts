@@ -400,7 +400,7 @@ export type ComponentInLabelData =
   | CheckboxGroupComponentData
   | RadioGroupComponentData
   | StringSelectMenuComponentData
-  | TextInputComponentData
+  | TextInputInLabelComponentData
   | UserSelectMenuComponentData
   | ChannelSelectMenuComponentData
   | RoleSelectMenuComponentData
@@ -7734,6 +7734,10 @@ export interface TextInputComponentData extends BaseComponentData {
   required?: boolean;
   value?: string;
   placeholder?: string;
+}
+
+export interface TextInputInLabelComponentData extends Omit<TextInputComponentData, 'label'> {
+  label?: string;
 }
 
 export interface FileUploadComponentData extends BaseComponentData {
