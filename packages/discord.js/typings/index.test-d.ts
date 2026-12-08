@@ -2495,6 +2495,19 @@ expectType<Promise<{ channel: GuildTextBasedChannel | { id: Snowflake }; count: 
   guild.fetchAuditLogs({ type: AuditLogEvent.MessageDelete }).then(al => al.entries.first()?.extra),
 );
 
+expectType<Promise<{ count: number } | undefined>>(
+  guild.fetchAuditLogs({ type: AuditLogEvent.ChannelPositionUpdate }).then(al => al.entries.first()?.extra),
+);
+expectType<Promise<{ count: number } | undefined>>(
+  guild.fetchAuditLogs({ type: AuditLogEvent.RolePositionUpdate }).then(al => al.entries.first()?.extra),
+);
+expectType<Promise<null | undefined>>(
+  guild.fetchAuditLogs({ type: AuditLogEvent.RolePositionUpdate }).then(al => al.entries.first()?.target),
+);
+expectType<Promise<GuildAuditLogsEntry<AuditLogEvent.ChannelPositionUpdate, 'Update', 'Channel'> | undefined>>(
+  guild.fetchAuditLogs({ type: AuditLogEvent.ChannelPositionUpdate }).then(al => al.entries.first()),
+);
+
 expectType<Promise<User | PartialUser | null | undefined>>(
   guild.fetchAuditLogs({ type: AuditLogEvent.MemberKick }).then(al => al.entries.first()?.target),
 );

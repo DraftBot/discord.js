@@ -224,6 +224,13 @@ class GuildAuditLogsEntry {
         };
         break;
 
+      case AuditLogEvent.ChannelPositionUpdate:
+      case AuditLogEvent.RolePositionUpdate:
+        this.extra = {
+          count: Number(data.options?.count ?? 1),
+        };
+        break;
+
       case AuditLogEvent.ChannelOverwriteCreate:
       case AuditLogEvent.ChannelOverwriteUpdate:
       case AuditLogEvent.ChannelOverwriteDelete:
@@ -297,7 +304,12 @@ class GuildAuditLogsEntry {
      * @type {?AuditLogEntryTarget}
      */
     this.target = null;
-    if (targetType === Targets.Unknown) {
+    if (
+      data.action_type === AuditLogEvent.ChannelPositionUpdate ||
+      data.action_type === AuditLogEvent.RolePositionUpdate
+    ) {
+      this.target = null;
+    } else if (targetType === Targets.Unknown) {
       this.target = changesReduce(this.changes);
       this.target.id = data.target_id;
       // MemberDisconnect and similar types do not provide a target_id.
@@ -473,10 +485,12 @@ class GuildAuditLogsEntry {
         AuditLogEvent.GuildUpdate,
         AuditLogEvent.ChannelUpdate,
         AuditLogEvent.ChannelOverwriteUpdate,
+        AuditLogEvent.ChannelPositionUpdate,
         AuditLogEvent.MemberUpdate,
         AuditLogEvent.MemberRoleUpdate,
         AuditLogEvent.MemberMove,
         AuditLogEvent.RoleUpdate,
+        AuditLogEvent.RolePositionUpdate,
         AuditLogEvent.InviteUpdate,
         AuditLogEvent.WebhookUpdate,
         AuditLogEvent.EmojiUpdate,
