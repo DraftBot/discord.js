@@ -61,7 +61,7 @@ class ThreadOnlyChannel extends GuildChannel {
        * The set of tags that can be used in this channel.
        * @type {GuildForumTag[]}
        */
-      this.availableTags = data.available_tags.map(tag => transformAPIGuildForumTag(tag));
+      this.availableTags = (data.available_tags ?? []).map(tag => transformAPIGuildForumTag(tag));
     } else {
       this.availableTags ??= [];
     }

@@ -440,6 +440,10 @@ class GuildMemberManager extends CachedManager {
    * @property {?(BufferResolvable|Base64Resolvable)} [banner] The banner to set
    * @property {?(BufferResolvable|Base64Resolvable)} [avatar] The avatar to set
    * @property {?string} [bio] The bio to set
+   * @property {?string} [pronouns] The pronouns to set
+   * @property {?number} [display_name_font_id] The display name font to use
+   * @property {?number} [display_name_effect_id] The display name effect to use
+   * @property {?number[]} [display_name_colors] The display name colors (max 2 hex integers)
    * @property {string} [reason] The reason to use
    */
 

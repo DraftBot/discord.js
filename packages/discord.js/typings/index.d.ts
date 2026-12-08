@@ -7148,6 +7148,10 @@ export interface GuildMemberEditMeOptions {
   banner?: Base64Resolvable | BufferResolvable | null;
   bio?: string | null;
   nick?: string | null;
+  pronouns?: string | null;
+  display_name_font_id?: number | null;
+  display_name_effect_id?: number | null;
+  display_name_colors?: readonly number[] | null;
   reason?: string;
 }
 
